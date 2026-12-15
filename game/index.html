@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twinlight</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" class="hidden">
+      <div class="hud-stat" id="hud-level">
+        <span class="hud-label">Scene</span>
+        <span class="hud-value" id="level-name">Harbor Dawn</span>
+      </div>
+      <div class="hud-stat hud-big" id="hud-left">
+        <span class="hud-label">Differences left</span>
+        <span class="hud-value"><span id="left-count">9</span><span id="left-dots"></span></span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Time</span>
+        <span class="hud-value" id="timer">0:00</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Streak</span>
+        <span class="hud-value" id="streak">×0</span>
+      </div>
+    </div>
+    <nav id="top-actions">
+      <button id="btn-hint" class="btn hidden" type="button">Hint <span id="hint-count"></span></button>
+      <button id="btn-restart" class="btn hidden" type="button">Restart</button>
+      <button id="btn-sound" class="btn" type="button" aria-label="Toggle sound">Sound on</button>
+      <button id="btn-menu" class="btn hidden" type="button">Menu</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <section id="play-area" class="hidden">
+      <figure class="panel-frame">
+        <figcaption><span class="panel-tag">Original</span><span class="panel-sub">study this one</span></figcaption>
+        <div class="canvas-wrap" id="wrap-left">
+          <canvas id="canvas-left" width="1160" height="900"></canvas>
+        </div>
+      </figure>
+      <div id="versus" aria-hidden="true"><span>vs</span></div>
+      <figure class="panel-frame">
+        <figcaption><span class="panel-tag twin">The Twin</span><span class="panel-sub">something changed…</span></figcaption>
+        <div class="canvas-wrap" id="wrap-right">
+          <canvas id="canvas-right" width="1160" height="900"></canvas>
+        </div>
+      </figure>
+    </section>
+    <p id="message" class="hidden" role="status"></p>
+    <p id="howto-line" class="hidden">Click a difference on <b>either</b> picture. Wrong clicks cost 5 seconds and break your streak. Keys: <b>H</b> hint · <b>R</b> restart · <b>M</b> menu</p>
+
+    <section id="menu">
+      <div id="menu-hero">
+        <h2>Two pictures. One is lying.</h2>
+        <p>Every scene below exists twice — an original and its twin. The twin has quietly
+           changed a handful of details: a lantern gone, a sail repainted, a cat that moved.
+           Find them all before your streak cools.</p>
+        <div id="difficulty-row" role="radiogroup" aria-label="Difficulty">
+          <button type="button" class="diff-btn" data-diff="cozy">Cozy<small>7 differences · 3 hints</small></button>
+          <button type="button" class="diff-btn selected" data-diff="classic">Classic<small>9 differences · 2 hints</small></button>
+          <button type="button" class="diff-btn" data-diff="expert">Expert<small>11 differences · 1 hint · subtler</small></button>
+        </div>
+      </div>
+      <div id="level-grid"></div>
+      <div id="menu-extra">
+        <button type="button" id="btn-daily" class="btn btn-wide">Daily Twin — today's seeded scene</button>
+        <button type="button" id="btn-random" class="btn btn-wide">Surprise me — a random scene</button>
+      </div>
+      <p id="menu-foot">Progress, best times and stars are kept on this device. No two visits
+         deal quite the same twin: every play reshuffles which details change.</p>
+    </section>
+
+    <section id="win" class="hidden">
+      <div id="win-card">
+        <p id="win-kicker">Scene complete</p>
+        <h2 id="win-title">Harbor Dawn, solved</h2>
+        <div id="win-stars" aria-label="Stars earned"></div>
+        <dl id="win-stats">
+          <div><dt>Time</dt><dd id="win-time">0:00</dd></div>
+          <div><dt>Score</dt><dd id="win-score">0</dd></div>
+          <div><dt>Mistakes</dt><dd id="win-mistakes">0</dd></div>
+          <div><dt>Hints used</dt><dd id="win-hints">0</dd></div>
+          <div><dt>Best streak</dt><dd id="win-streak">×0</dd></div>
+        </dl>
+        <p id="win-note"></p>
+        <div id="win-actions">
+          <button type="button" id="btn-next" class="btn btn-primary">Next scene</button>
+          <button type="button" id="btn-replay" class="btn">Replay this scene</button>
+          <button type="button" id="btn-win-menu" class="btn">Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footbar">
+    <span>Twinlight — an original spot-the-difference game. Every scene is drawn in code; no two twins alike.</span>
+    <span id="foot-progress"></span>
+  </footer>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
